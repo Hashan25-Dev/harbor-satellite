@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+	"path/filepath"
 
 	"github.com/rs/zerolog"
 	"zotregistry.dev/zot/pkg/api"
@@ -14,7 +15,7 @@ import (
 	"zotregistry.dev/zot/pkg/cli/server"
 )
 
-const ZotTempPath = "/tmp/zot-hot.json"
+var ZotTempPath = filepath.Join(os.TempDir(), "zot-hot.json")
 
 type ZotManager struct {
 	zotConfig json.RawMessage

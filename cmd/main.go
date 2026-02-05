@@ -34,6 +34,29 @@ func (m *mirrorFlags) Set(value string) error {
 }
 
 func main() {
+	// Check for subcommands
+	if len(os.Args) > 1 {
+		switch os.Args[1] {
+		case "bootstrap":
+			bootstrapCmd := flag.NewFlagSet("bootstrap", flag.ExitOnError)
+			artifactPath := bootstrapCmd.String("artifact", "", "Path to the artifact (e.g., Zarf package)")
+			if err := bootstrapCmd.Parse(os.Args[2:]); err != nil {
+				fmt.Printf("Error parsing bootstrap flags: %v\n", err)
+				os.Exit(1)
+			}
+			if *artifactPath == "" {
+				fmt.Println("Error: --artifact flag is required for bootstrap")
+				os.Exit(1)
+			}
+			if err := satellite.Bootstrap(*artifactPath); err != nil {
+				fmt.Printf("Bootstrap failed: %v\n", err)
+				os.Exit(1)
+			}
+			return
+		}
+	}
+
+	// Default behavior (Satellite Run)
 	var jsonLogging bool
 	var groundControlURL string
 	var token string
